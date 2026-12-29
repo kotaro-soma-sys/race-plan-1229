@@ -22,7 +22,7 @@ body{
   margin:0; background:#fff; color:var(--ink);
   font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","BIZ UDPGothic",Meiryo,sans-serif;
   font-size:15px; line-height:1.6; letter-spacing:.04em; font-feature-settings:"kern" 1;
-  line-break:strict; overflow-wrap:break-word; word-break:break-all;
+  line-break:strict; overflow-wrap:anywhere; word-break:normal;
 }
 main{max-width:480px; margin:0 auto; padding:var(--s3) var(--s4) calc(var(--s6) + env(safe-area-inset-bottom))}
 h1,h2{margin:0; line-height:1.35; letter-spacing:.02em; font-feature-settings:"palt" 1,"kern" 1}
@@ -43,7 +43,7 @@ p{margin:0}
 
 .say{margin-top:var(--s2); padding:var(--s3) var(--s4); border-radius:8px; background:var(--face)}
 .say strong{display:block; font-size:19px; line-height:1.35; letter-spacing:.02em; font-feature-settings:"palt" 1}
-.say small{display:block; margin-top:2px; font-size:13px; color:var(--mid)}
+.say small{display:block; margin-top:var(--s1); font-size:13px; line-height:1.5; color:var(--mid)} .say small.num{font-weight:700; letter-spacing:.02em}
 .say.go{background:var(--go); color:#fff} .say.go small{color:rgba(255,255,255,.88)}
 .say.end{background:#222; color:#fff} .say.end small{color:rgba(255,255,255,.82)}
 .alert{margin-top:var(--s2); padding:var(--s2) var(--s4); border-radius:8px; background:var(--warn-face); color:var(--warn-ink); font-size:13px; font-weight:700}
@@ -52,7 +52,7 @@ p{margin:0}
 .bets{list-style:none; margin:var(--s3) 0 0; padding:0; border-top:2px solid var(--ink)}
 .bet{border-bottom:1px solid var(--line)}
 .bet button{
-  display:grid; grid-template-columns:auto 1fr auto; column-gap:var(--s3); align-items:center;
+  display:grid; grid-template-columns:1fr auto; gap:var(--s1) var(--s3); align-items:center;
   width:100%; min-height:76px; padding:var(--s3) 0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-align:left; cursor:pointer;
 }
 .pick{display:flex; align-items:center; gap:6px}
@@ -61,9 +61,9 @@ p{margin:0}
 .sep{font-size:15px; font-weight:700; color:var(--mid)}
 .f1{background:#fff;color:#111}.f2{background:#111;color:#fff}.f3{background:#cf0a2c;color:#fff}.f4{background:#0b5cad;color:#fff}
 .f5{background:#ffe100;color:#111}.f6{background:#007a3d;color:#fff}.f7{background:#f39800;color:#111}.f8{background:#f7a6bd;color:#111}
-.info{min-width:0; font-size:12px; line-height:1.45; color:var(--mid); letter-spacing:.02em}
-.info b{display:block; font-size:13px; color:var(--ink)}
-.yen{text-align:right; white-space:nowrap; font-weight:700; font-size:27px; line-height:1.15}
+.info{min-width:0; font-size:12px; line-height:1.45; color:var(--mid); letter-spacing:0}
+.info b{font-weight:400; color:var(--ink)} .info span{display:block}
+.yen{grid-column:2; grid-row:1/3; text-align:right; white-space:nowrap; font-weight:700; font-size:27px; line-height:1.15}
 .yen i{font-style:normal; font-size:14px; margin-left:1px}
 .yen em{display:block; font-style:normal; font-size:12px; font-weight:700; color:var(--stop); letter-spacing:.02em}
 .bet.done{background:#f0f7f2} .bet.done .yen{color:var(--go)}
@@ -90,7 +90,7 @@ p{margin:0}
 .chart .plot::after{content:""; position:absolute; top:0; bottom:0; left:50%; border-left:1.5px dashed rgba(0,0,0,.6)}
 .chart .plot i{display:block; height:16px; width:calc(var(--v)*.5%); border-radius:0 4px 4px 0; background:#bdb7b0}
 .chart thead .plot::after{display:none} .chart thead .plot span{display:block; text-align:center}
-.chart .val{width:52px; text-align:right; font-weight:700; font-size:14px}
+.chart .val{width:52px; text-align:right} .chart tbody .val{font-weight:700; font-size:14px}
 .chart tr.now .plot i{background:#a3622f} .chart tr.now th{font-weight:700}
 button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.runner svg{animation:paka .62s ease-in-out infinite alternate}@keyframes paka{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-4px) rotate(4deg)}}.bet.changed{animation:flash 2.4s ease-out 1}@keyframes flash{0%{background:var(--warn-face)}100%{background:transparent}}}
@@ -167,7 +167,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2
     if (b.was !== undefined && b.was !== b.yen) li.classList.add("changed");
     const pick = el("span", "pick"); pick.append(el("span", "kind", b.type));
     b.combo.forEach((n, i) => { if (i) pick.append(el("span", "sep", b.type === "枠単" || b.type === "馬単" ? "→" : "－")); pick.append(tile(n, isFrame)); });
-    const info = el("span", "info"); (b.names || []).forEach(t => info.append(el("b", "", t)));
+    const info = el("span", "info"); info.append(el("b", "", (b.names || []).join(" － ")));
     if (b.was !== undefined && b.was !== b.yen) info.append(el("span", "", b.was ? "前回 " + b.was.toLocaleString() + "円" : "今回から追加"));
     const yen = el("span", "yen num", b.yen.toLocaleString()); yen.append(el("i", "", "円"));
     yen.append(el("em", "", done.has(betKey(b)) ? "入力した" : b.min.toFixed(1) + "倍以上なら買う"));
@@ -202,8 +202,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2
     if (left <= 0) put(" end", "締め切りました", "最後に出した配分です。");
     else if (plan.final || now > +last + 90000) put(" go", "これが最終。いま買う", "倍率が下限を下回っていたら、その組は買いません。");
     else if (now >= buy) put("", "入力だけして、" + hm(last) + "まで待つ", "最後の更新が出たら、金額と倍率を見比べて買います。");
-    else put("", "まだ買わない。ギリギリまで粘る", "買い目は5分ごとに変わります。締切に近いほどオッズが固まり、割安な組を正しく選べます。待てないときは、いまの内容で買えます。");
-    $("sayTime").textContent = hm(up) + "更新" + (left <= 0 ? "" : plan.final ? "・締切 " + hm(close) + "（あと" + t + "）" : "・最後の更新 " + hm(last) + "・締切 " + hm(close) + "（あと" + t + "）");
+    else put("", "まだ買わない。ギリギリまで粘る", "買い目は5分ごとに変わり、締切に近いほど割安な組を正しく選べます。最後の更新は" + hm(last) + "。待てないときは、いまの内容で買えます。");
+    $("sayTime").textContent = hm(up) + "更新" + (left <= 0 ? "" : "・締切" + hm(close) + "まで あと" + t);
     const a = $("alert"); let msg = "";
     if (left > 0 && !plan.final && age > STALE_MIN) msg = "更新が" + Math.floor(age) + "分止まっています。金額はこのままで、倍率の下限を守って買ってください。";
     else if (failed) msg = "通信できません。前に読み込んだ内容を表示しています。";
