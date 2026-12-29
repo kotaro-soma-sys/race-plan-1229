@@ -215,9 +215,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2
     const r = await fetch(url, {cache:"no-store", headers}); if (!r.ok) throw new Error(url + " " + r.status); return r.json();
   }
   async function load(force) {
-    const jobs = [get(RAW + "?t=" + Date.now())];
+    const jobs = [get(RAW + "?t=" + Date.now()), get("plan.json?t=" + Date.now())];
     if (force || Date.now() - lastApi > (plan && Date.now() >= new Date(plan.buy_from) ? 45000 : 150000)) { lastApi = Date.now(); jobs.push(get(API, {Accept:"application/vnd.github.raw+json"})); }
-    if (!plan) jobs.push(get("plan.json?t=" + Date.now()));
     const got = (await Promise.allSettled(jobs)).filter(x => x.status === "fulfilled" && x.value && Array.isArray(x.value.bets)).map(x => x.value);
     failed = got.length === 0;
     const best = got.sort((a, b) => new Date(b.updated) - new Date(a.updated))[0];
