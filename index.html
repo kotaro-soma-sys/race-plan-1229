@@ -52,26 +52,36 @@ p{margin:0}
 .bets{list-style:none; margin:var(--s3) 0 0; padding:0; border-top:2px solid var(--ink)}
 .bet{border-bottom:1px solid var(--line)}
 .bet button{
-  display:grid; grid-template-columns:1fr auto; gap:var(--s1) var(--s3); align-items:center;
-  width:100%; min-height:76px; padding:var(--s3) 0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-align:left; cursor:pointer;
+  display:grid; grid-template-columns:auto 1fr auto; gap:var(--s1) var(--s2); align-items:center;
+  width:100%; min-height:80px; padding:10px 0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-align:left; cursor:pointer;
 }
-.pick{display:flex; align-items:center; gap:6px}
+.cols{display:flex; justify-content:space-between; font-size:11px; color:var(--mid)} .cols span:nth-child(2){margin-left:46px}
+.pick{display:flex; align-items:center; gap:5px}
 .kind{font-size:13px; font-weight:700; line-height:1.2; width:2.2em; white-space:nowrap}
-.tile{display:grid; place-items:center; width:40px; height:44px; border-radius:6px; font-size:26px; font-weight:700; line-height:1; border:1px solid rgba(0,0,0,.35)}
+.tile{display:grid; place-items:center; width:36px; height:40px; border-radius:6px; font-size:24px; font-weight:700; line-height:1; border:1px solid rgba(0,0,0,.35)}
 .sep{font-size:15px; font-weight:700; color:var(--mid)}
 .f1{background:#fff;color:#111}.f2{background:#111;color:#fff}.f3{background:#cf0a2c;color:#fff}.f4{background:#0b5cad;color:#fff}
 .f5{background:#ffe100;color:#111}.f6{background:#007a3d;color:#fff}.f7{background:#f39800;color:#111}.f8{background:#f7a6bd;color:#111}
-.info{min-width:0; font-size:12px; line-height:1.45; color:var(--mid); letter-spacing:0}
-.info b{font-weight:400; color:var(--ink)} .info span{display:block}
-.yen{grid-column:2; grid-row:1/3; text-align:right; white-space:nowrap; font-weight:700; font-size:27px; line-height:1.15}
+.now-odds{text-align:center; line-height:1.2; white-space:nowrap}
+.now-odds b{display:block; font-size:21px; letter-spacing:0} .now-odds small{font-size:11px; letter-spacing:0; color:var(--go); font-weight:700}
+.yen{text-align:right; white-space:nowrap; font-weight:700; font-size:26px; line-height:1.15}
 .yen i{font-style:normal; font-size:14px; margin-left:1px}
-.yen em{display:block; font-style:normal; font-size:12px; font-weight:700; color:var(--stop); letter-spacing:.02em}
-.bet.done{background:#f0f7f2} .bet.done .yen{color:var(--go)}
-.bet.done .yen em{color:var(--go)}
+.foot{grid-column:1/-1; display:flex; justify-content:space-between; gap:var(--s2); font-size:12px; line-height:1.4; color:var(--mid); letter-spacing:0} .foot span{white-space:nowrap}
+.bet.ng .now-odds b,.bet.ng .now-odds small{color:var(--stop)} .bet.ng .yen{color:var(--mid); text-decoration:line-through}
+.bet.zero .yen{color:var(--mid)}
+.bet.done{background:#f0f7f2} .bet.done .yen,.bet.done .foot span:last-child{color:var(--go)} .bet.done .foot span:last-child{font-weight:700}
+.fund{display:flex; align-items:center; gap:var(--s2); margin-top:var(--s2)}
+.fund label{font-size:14px; font-weight:700; white-space:nowrap}
+.fund .field{position:relative; flex:1 1 auto; min-width:0}
+.fund input{width:100%; height:44px; padding:0 30px 0 10px; border:1.5px solid rgba(0,0,0,.55); border-radius:8px; background:#fff; color:var(--ink); font:inherit; font-size:20px; font-weight:700; letter-spacing:0; text-align:right; font-variant-numeric:tabular-nums}
+.fund .field span{position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:14px; pointer-events:none}
+.fund button{min-width:48px; height:44px; padding:0 6px; border:1px solid rgba(0,0,0,.35); border-radius:999px; background:#fff; color:var(--ink); font:inherit; font-size:13px; font-weight:700; letter-spacing:0; cursor:pointer}
+.fund button[aria-pressed=true]{background:#111; border-color:#111; color:#fff}
 .none{padding:var(--s4) 0; border-bottom:1px solid var(--line); font-weight:700}
 .sum{display:flex; justify-content:space-between; align-items:baseline; padding:var(--s3) 0; font-weight:700}
 .sum .num{font-size:22px}
 .hint{font-size:12px; color:var(--mid)}
+.expect{margin:-6px 0 var(--s2); font-size:13px; line-height:1.5}
 
 .go-sites{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s2); margin-top:var(--s2)}
 .go-sites a{display:grid; place-items:center; min-height:48px; border-radius:999px; background:#111; color:#fff; font-weight:700; font-size:14px; text-decoration:none; letter-spacing:.02em}
@@ -82,7 +92,7 @@ p{margin:0}
 .gaps .tile{width:26px; height:28px; font-size:16px; border-radius:4px}
 .chart{width:100%; margin-top:var(--s3); border-collapse:collapse; font-size:13px; line-height:1.3; letter-spacing:.02em}
 .chart caption{padding-bottom:var(--s1); text-align:left; font-size:12px; color:var(--mid)}
-.chart th,.chart td{padding:0; font-weight:400; text-align:left; height:34px}
+.chart th,.chart td{padding:0; font-weight:400; text-align:left; height:36px}
 .chart thead th{height:20px; font-size:11px; color:var(--mid); vertical-align:bottom}
 .chart tbody th{width:104px; padding-right:var(--s2)}
 .chart th small{display:block; font-size:11px; color:#8a4b1c; font-weight:700; white-space:nowrap}
@@ -90,9 +100,9 @@ p{margin:0}
 .chart .plot::after{content:""; position:absolute; top:0; bottom:0; left:50%; border-left:1.5px dashed rgba(0,0,0,.6)}
 .chart .plot i{display:block; height:16px; width:calc(var(--v)*.5%); border-radius:0 4px 4px 0; background:#bdb7b0}
 .chart thead .plot::after{display:none} .chart thead .plot span{display:block; text-align:center}
-.chart .val{width:52px; text-align:right} .chart tbody .val{font-weight:700; font-size:14px}
+.chart .val{width:62px; text-align:right} .chart tbody .val{font-weight:700; font-size:14px} .chart .val small{display:block; font-size:10px; font-weight:400; color:var(--mid); letter-spacing:0}
 .chart tr.now .plot i{background:#a3622f} .chart tr.now th{font-weight:700}
-button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5cad; outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.runner svg{animation:paka .62s ease-in-out infinite alternate}@keyframes paka{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-4px) rotate(4deg)}}.bet.changed{animation:flash 2.4s ease-out 1}@keyframes flash{0%{background:var(--warn-face)}100%{background:transparent}}}
 </style>
 </head>
@@ -106,11 +116,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2
   <div class="track" aria-hidden="true"><span class="runner" id="runner"><svg><use href="#uma"/></svg></span><svg class="flag" viewBox="0 0 28 34"><path d="M5 2v31" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><path d="M6 3h20v14H6z" fill="#fff" stroke="#333"/><path d="M6 3h5v3.5H6zM16 3h5v3.5h-5zM11 6.5h5V10h-5zM21 6.5h5V10h-5zM6 10h5v3.5H6zM16 10h5v3.5h-5zM11 13.5h5V17h-5zM21 13.5h5V17h-5z" fill="#333"/></svg></div>
 
   <section aria-labelledby="h-alloc">
-    <h2 id="h-alloc">5,000円の配分</h2>
+    <h2 id="h-alloc"><span class="num" id="fundTitle">5,000</span>円の配分</h2>
     <div class="say" id="say" role="status"><strong id="sayMain">読み込んでいます</strong><small id="saySub"></small><small class="num" id="sayTime">&nbsp;</small></div>
     <p class="alert" id="alert" hidden></p>
+    <div class="fund">
+      <label for="fund">資金</label>
+      <span class="field"><input id="fund" type="text" inputmode="numeric" autocomplete="off" maxlength="10" value="5,000" aria-describedby="fundNote"><span aria-hidden="true">円</span></span>
+      <button type="button" data-v="3000">3千</button><button type="button" data-v="5000">5千</button><button type="button" data-v="10000">1万</button>
+    </div>
+    <p class="hint" id="fundNote" role="status" hidden></p>
     <ol class="bets" id="bets"></ol>
-    <div class="sum"><span>合計</span><span class="num" id="sum">－</span></div>
+    <div class="sum"><span id="sumLabel">合計</span><span class="num" id="sum">－</span></div>
+    <p class="expect" id="expect"></p>
     <p class="hint">数字は枠番です（馬番ではありません）。行を押すと「入力した」の印が付きます。</p>
     <h3>投票サイト（入金とログインは先に）</h3>
     <div class="go-sites">
@@ -123,19 +140,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2
   <section class="why" aria-labelledby="h-why">
     <h2 id="h-why">考え方のベース</h2>
     <h3>オッズの歪み</h3>
-    <p>枠連は、馬連を何組かまとめて買うのと同じ中身の馬券です。売り場が別なので、倍率がずれることがあります。馬連・馬単の売れ方から「妥当な倍率」を計算し、それより高い枠連だけを選びました。</p>
+    <p>枠連は、馬連を何組かまとめて買うのと同じ中身の馬券です。売り場が別なので、倍率がずれることがあります。馬連・馬単の売れ方から「妥当な倍率」を計算し、それより高い枠連を選びました。ずれは締切までに縮みやすいので、最後の倍率で決め直します。</p>
     <ul class="gaps" id="gaps"></ul>
     <h3>その根拠</h3>
-    <p>過去6年の地方ダート重賞245レースでは、妥当な倍率より高く付いた枠連ほど、実際の戻りも多くなりました。</p>
+    <p>地方のダート重賞245レース（2021〜2026年）では、妥当な倍率より高く付いた枠連ほど、実際の戻りも多くなりました。</p>
     <table class="chart" id="chart">
-      <caption>妥当な倍率との差と、買った額に対する戻り</caption>
+      <caption>妥当な倍率との差と、買った額に対する戻り（小さい数字は95%の範囲）</caption>
       <thead><tr><th scope="col">差</th><th scope="col" class="plot"><span>100%で元どおり</span></th><th scope="col" class="val">戻り</th></tr></thead>
       <tbody>
-        <tr data-lo="-999" data-hi="-10"><th scope="row">10%超低い</th><td class="plot"><i style="--v:44"></i></td><td class="val num">44%</td></tr>
-        <tr data-lo="-10" data-hi="0"><th scope="row">0〜10%低い</th><td class="plot"><i style="--v:75"></i></td><td class="val num">75%</td></tr>
-        <tr data-lo="0" data-hi="10"><th scope="row">0〜10%高い</th><td class="plot"><i style="--v:80"></i></td><td class="val num">80%</td></tr>
-        <tr data-lo="10" data-hi="20"><th scope="row">10〜20%高い</th><td class="plot"><i style="--v:95"></i></td><td class="val num">95%</td></tr>
-        <tr data-lo="20" data-hi="999"><th scope="row">20%以上高い</th><td class="plot"><i style="--v:200"></i></td><td class="val num">200%</td></tr>
+        <tr data-lo="-999" data-hi="-10"><th scope="row">10%超低い</th><td class="plot"><i style="--v:44"></i></td><td class="val num">44%<small>20〜72</small></td></tr>
+        <tr data-lo="-10" data-hi="0"><th scope="row">0〜10%低い</th><td class="plot"><i style="--v:75"></i></td><td class="val num">75%<small>56〜95</small></td></tr>
+        <tr data-lo="0" data-hi="10"><th scope="row">0〜10%高い</th><td class="plot"><i style="--v:80"></i></td><td class="val num">80%<small>63〜98</small></td></tr>
+        <tr data-lo="10" data-hi="20"><th scope="row">10〜20%高い</th><td class="plot"><i style="--v:95"></i></td><td class="val num">95%<small>62〜131</small></td></tr>
+        <tr data-lo="20" data-hi="999"><th scope="row">20%以上高い</th><td class="plot"><i style="--v:200"></i></td><td class="val num">200%<small>126〜277</small></td></tr>
       </tbody>
     </table>
     <p id="limit"></p>
@@ -148,53 +165,84 @@ button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2
   const RAW = "https://raw.githubusercontent.com/" + REPO + "/data/plan.json";
   const API = "https://api.github.com/repos/" + REPO + "/contents/plan.json?ref=data";
   const FRAME = {1:1,2:2,3:2,4:3,5:3,6:4,7:4,8:5,9:5,10:6,11:6,12:7,13:7,14:8,15:8};
-  const STALE_MIN = 9;
+  const STALE_MIN = 5;
   const $ = id => document.getElementById(id);
   let plan = null, lastApi = 0, failed = false;
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   const hm = d => new Intl.DateTimeFormat("ja-JP", {hour:"2-digit", minute:"2-digit", hour12:false, timeZone:"Asia/Tokyo"}).format(d);
-  const betKey = b => b.type + b.combo.join("-") + "@" + b.yen;
   const readDone = () => { try { return new Set(JSON.parse(localStorage.getItem("done") || "[]")); } catch { return new Set(); } };
   const saveDone = s => { try { localStorage.setItem("done", JSON.stringify([...s])); } catch { /* 保存できない端末では印だけ残らない */ } };
 
   function tile(n, isFrame) { return el("span", "tile num f" + (isFrame ? n : FRAME[n]), String(n)); }
 
-  function row(b) {
-    const isFrame = b.type.startsWith("枠"), li = el("li", "bet"), btn = el("button"), done = readDone();
-    btn.type = "button"; btn.setAttribute("aria-pressed", String(done.has(betKey(b))));
-    if (done.has(betKey(b))) li.classList.add("done");
+  const digits = t => t.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[^0-9]/g, "");
+  const readFund = () => { try { return Number(localStorage.getItem("fund")) || 5000; } catch { return 5000; } };
+  const saveFund = v => { try { localStorage.setItem("fund", String(v)); } catch { /* 保存できない端末では毎回 5,000円から */ } };
+  let fund = readFund();
+
+  // 5,000円用の配分の比率のまま、入れた資金に合わせて100円単位で割る（端数の大きい組から1口ずつ）
+  function split(bets, money) {
+    const units = Math.floor(money / 100), total = bets.reduce((a, b) => a + b.yen, 0), raw = bets.map(b => b.yen / total * units), out = raw.map(x => Math.floor(x + 1e-9));
+    const order = raw.map((x, i) => i).sort((i, j) => (raw[j] - out[j]) - (raw[i] - out[i])); let rest = units - out.reduce((a, b) => a + b, 0);
+    for (const i of order) { if (rest <= 0) break; out[i]++; rest--; }
+    return out.map(u => u * 100);
+  }
+
+  const isNg = b => Boolean(b.min && b.odds && b.odds < b.min);  // いまの倍率が下限より低い組
+
+  function row(b, yen) {
+    const key = b.type + b.combo.join("-") + "@" + yen, done = readDone().has(key), ng = isNg(b), li = el("li", "bet"), btn = el("button");
+    btn.type = "button"; btn.setAttribute("aria-pressed", String(done)); if (done) li.classList.add("done"); if (ng) li.classList.add("ng"); if (!yen) li.classList.add("zero");
     if (b.was !== undefined && b.was !== b.yen) li.classList.add("changed");
-    const pick = el("span", "pick"); pick.append(el("span", "kind", b.type));
-    b.combo.forEach((n, i) => { if (i) pick.append(el("span", "sep", b.type === "枠単" || b.type === "馬単" ? "→" : "－")); pick.append(tile(n, isFrame)); });
-    const info = el("span", "info"); info.append(el("b", "", (b.names || []).join(" － ")));
-    if (b.was !== undefined && b.was !== b.yen) info.append(el("span", "", b.was ? "前回 " + b.was.toLocaleString() + "円" : "今回から追加"));
-    const yen = el("span", "yen num", b.yen.toLocaleString()); yen.append(el("i", "", "円"));
-    yen.append(el("em", "", done.has(betKey(b)) ? "入力した" : b.min.toFixed(1) + "倍以上なら買う"));
-    btn.append(pick, info, yen); li.append(btn);
-    btn.addEventListener("click", () => { const s = readDone(); s.has(betKey(b)) ? s.delete(betKey(b)) : s.add(betKey(b)); saveDone(s); draw(); });
+    const pick = el("span", "pick"); pick.append(el("span", "kind", b.type)); b.combo.forEach((n, i) => { if (i) pick.append(el("span", "sep", "－")); pick.append(tile(n, true)); });
+    const odds = el("span", "now-odds num"); odds.append(el("b", "", b.odds ? b.odds.toFixed(1) + "倍" : "－倍"), el("small", "", b.min === null ? "割安ではない" : ng ? b.min.toFixed(1) + "未満 買わない" : b.min.toFixed(1) + "以上で買う"));
+    const money = el("span", "yen num", yen.toLocaleString()); money.append(el("i", "", "円"));
+    const foot = el("span", "foot"); foot.append(el("span", "", (b.names || []).join(" － ")), el("span", "num", done ? "入力した" : ng ? "いまは見送り" : !yen ? "この資金では買わない" : b.odds ? "当たると約" + Math.round(yen * b.odds).toLocaleString() + "円" : ""));
+    btn.append(pick, odds, money, foot); li.append(btn);
+    btn.addEventListener("click", () => { const s = readDone(); s.has(key) ? s.delete(key) : s.add(key); saveDone(s); draw(); });
     return li;
   }
 
+  function setFund(v, from) {
+    const note = $("fundNote"), money = Math.floor(v / 100) * 100; let msg = "";
+    if (money < 100) msg = "100円以上で入れてください。"; else if (money !== v) msg = "馬券は100円単位なので、" + money.toLocaleString() + "円で計算しています。";
+    if (money > 100000) msg = "10万円を超えると、自分の買いで倍率が下がります。";
+    note.textContent = msg; note.hidden = !msg; if (money >= 100) { fund = money; saveFund(money); }
+    if (from !== "typing") $("fund").value = fund.toLocaleString();
+    $("fundTitle").textContent = fund.toLocaleString(); document.querySelectorAll(".fund button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === fund))); draw();
+  }
+  $("fund").addEventListener("input", e => { const d = digits(e.target.value); setFund(Math.min(Number(d || 0), 9999900), "typing"); });
+  $("fund").addEventListener("focus", e => e.target.select());
+  ["blur", "change"].forEach(t => $("fund").addEventListener(t, () => { $("fund").value = fund.toLocaleString(); }));
+  $("fund").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+  document.querySelectorAll(".fund button").forEach(b => b.addEventListener("click", () => setFund(Number(b.dataset.v))));
+
   function draw() {
     if (!plan) return;
-    $("bets").replaceChildren(...(plan.bets.length ? plan.bets.map(row) : [el("li", "none", "いまは割安な組がありません。次の更新を待ってください。")]));
-    $("sum").textContent = plan.bets.reduce((a, b) => a + b.yen, 0).toLocaleString() + "円";
+    const yens = plan.bets.length ? split(plan.bets, fund) : [], buyable = plan.bets.map(b => !isNg(b));
+    $("bets").replaceChildren(...(plan.bets.length ? plan.bets.map((b, i) => row(b, yens[i])) : [el("li", "none", "いまは割安な組がありません。次の更新を待ってください。")]));
+    $("sumLabel").textContent = buyable.every(Boolean) ? "合計" : "合計（見送りの組を除く）";
+    const buys = plan.bets.map((b, i) => ({...b, yen: buyable[i] ? yens[i] : 0})).filter(b => b.yen), bought = buys.reduce((a, b) => a + b.yen, 0);
+    const hit = Math.round(buys.reduce((a, b) => a + (b.p || 0), 0) * 100) || plan.hit, ev = buys.reduce((a, b) => a + b.yen * (b.p || 0) * (b.odds || 0), 0) / bought * 100 || plan.ev;
+    const yen100 = r => (Math.round(bought * r / 10000) * 100).toLocaleString(), low = plan.final ? ev : Math.min(ev, 75 + (ev - 75) * (plan.shrink || 1)), range = yen100(low) === yen100(ev) ? yen100(ev) : yen100(low) + "〜" + yen100(ev);
+    $("sum").textContent = bought.toLocaleString() + "円";
+    $("expect").textContent = bought ? "どれか当たる見込みは約" + hit + "%。平均の戻りは約" + range + "円" + (ev < 100 ? "で、買う額を増やすほど平均の損も増えます。" : "です（約束ではありません）。") : "";
     $("gaps").replaceChildren(...plan.bets.map(b => {
       const li = el("li"); b.combo.forEach((n, i) => { if (i) li.append(el("span", "sep", "－")); li.append(tile(n, true)); });
-      li.append(el("span", "", "妥当な倍率より"), el("b", "num", b.gap + "%高い")); return li;
+      li.append(el("span", "", "妥当な倍率より"), el("b", "num", Math.abs(b.gap) + (b.gap < 0 ? "%低い" : "%高い"))); return li;
     }));
     document.querySelectorAll("#chart tbody tr").forEach(tr => {
       const here = plan.bets.filter(b => b.gap >= +tr.dataset.lo && b.gap < +tr.dataset.hi).map(b => b.combo.join("-")), th = tr.querySelector("th");
       tr.classList.toggle("now", here.length > 0); th.querySelector("small")?.remove(); if (here.length) th.append(el("small", "num", "今日 " + here.join("・")));
     });
-    $("limit").textContent = plan.bets.length ? "馬券は売上の25%が先に引かれるので、33%高くて損得なしの計算です。今日の見込みは買った額の約" + plan.ev + "%、どれかが当たる見込みは約" + plan.hit + "%。過去の戻りには運も含まれるので、利益を約束するものではありません。" : "";
+    $("limit").textContent = plan.bets.length ? "中央の90レースでは、10%以上高い組でも戻りは約9割でした。馬券は売上の25%が先に引かれるので、33%高くて損得なしの計算です。今日の見込みは買った額の約" + (plan.ev_low && plan.ev_low < plan.ev ? plan.ev_low + "〜" : "") + plan.ev + "%で、利益を約束するものではありません。" : "";
     tick();
   }
 
   function tick() {
     if (!plan) return;
-    const now = Date.now(), up = new Date(plan.updated), close = new Date(plan.deadline), buy = new Date(plan.buy_from), left = Math.floor((close - now) / 1000);
+    const now = Date.now(), up = new Date(plan.odds_at || plan.updated), close = new Date(plan.deadline), buy = new Date(plan.buy_from), left = Math.floor((close - now) / 1000);
     const age = (now - up) / 60000, say = $("say");
     const from = new Date(plan.track_from || plan.updated); $("runner").style.left = Math.min(100, Math.max(0, (now - from) / (close - from) * 100)) + "%";
     const t = left >= 3600 ? Math.floor(left / 3600) + "時間" + Math.floor(left % 3600 / 60) + "分" : Math.floor(left / 60) + "分" + String(left % 60).padStart(2, "0") + "秒";
@@ -202,10 +250,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2
     if (left <= 0) put(" end", "締め切りました", "最後に出した配分です。");
     else if (plan.final || now > +last + 90000) put(" go", "これが最終。いま買う", "倍率が下限を下回っていたら、その組は買いません。");
     else if (now >= buy) put("", "入力だけして、" + hm(last) + "まで待つ", "最後の更新が出たら、金額と倍率を見比べて買います。");
-    else put("", "まだ買わない。ギリギリまで粘る", "買い目は5分ごとに変わり、締切に近いほど割安な組を正しく選べます。最後の更新は" + hm(last) + "。待てないときは、いまの内容で買えます。");
-    $("sayTime").textContent = hm(up) + "更新" + (left <= 0 ? "" : "・締切" + hm(close) + "まで あと" + t);
+    else put("", "まだ買わない。ギリギリまで粘る", "倍率は1分ごと、配分は5分ごとに変わります。締切に近いほど正確です。最後の更新は" + hm(last) + "。待てないときは、いまの内容で買えます。");
+    const seen = new Date(plan.odds_at || plan.updated); $("sayTime").textContent = hm(seen) + "の倍率" + (left <= 0 ? "" : "・締切" + hm(close) + "まで あと" + t);
     const a = $("alert"); let msg = "";
-    if (left > 0 && !plan.final && age > STALE_MIN) msg = "更新が" + Math.floor(age) + "分止まっています。金額はこのままで、倍率の下限を守って買ってください。";
+    if (left > 0 && age > STALE_MIN) msg = "倍率の更新が" + Math.floor(age) + "分止まっています。投票画面の倍率が下限以上か、自分の目で見てから買ってください。";
     else if (failed) msg = "通信できません。前に読み込んだ内容を表示しています。";
     else if (plan.notice) msg = plan.notice;
     a.textContent = msg; a.hidden = !msg;
@@ -214,19 +262,31 @@ button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2
   async function get(url, headers) {
     const r = await fetch(url, {cache:"no-store", headers}); if (!r.ok) throw new Error(url + " " + r.status); return r.json();
   }
-  async function load(force) {
+  const stampOf = p => +new Date(p.odds_at || p.updated), sources = {ok: 0};
+  function accept(p) { if (!p || !Array.isArray(p.bets)) return; sources.ok = Date.now(); if (!plan || stampOf(p) > stampOf(plan)) { plan = p; draw(); } }
+
+  // 毎分ちがう名前で置かれる。まだ無い名前を先に見に行くと数分間見えなくなるので、少し待ってから1回だけ取りに行く
+  const LIVE = "https://raw.githubusercontent.com/" + REPO + "/data/live/", tried = new Set(); let wait = 20;
+  const slot = t => hm(new Date(t)).replace(":", "").padStart(4, "0");
+  async function live() {
+    for (let back = 0; back < 4; back++) {
+      const n = slot(Date.now() - wait * 1000 - back * 60000); if (tried.has(n)) return; tried.add(n);
+      try { accept(await get(LIVE + n + ".json")); return; } catch { if (!back) wait = Math.min(75, wait + 10); }
+    }
+  }
+  // 控え：毎分の分が届かないときのため、別の場所の配分も見る
+  async function spare(force) {
+    const late = !plan || Date.now() - stampOf(plan) > 150000; if (!force && !late) return;
     const jobs = [get(RAW + "?t=" + Date.now()), get("plan.json?t=" + Date.now())];
-    if (force || Date.now() - lastApi > (plan && Date.now() >= new Date(plan.buy_from) ? 45000 : 150000)) { lastApi = Date.now(); jobs.push(get(API, {Accept:"application/vnd.github.raw+json"})); }
-    const got = (await Promise.allSettled(jobs)).filter(x => x.status === "fulfilled" && x.value && Array.isArray(x.value.bets)).map(x => x.value);
-    failed = got.length === 0;
-    const best = got.sort((a, b) => new Date(b.updated) - new Date(a.updated))[0];
-    if (best && (!plan || new Date(best.updated) > new Date(plan.updated))) { plan = best; draw(); } else tick();
+    if (force || Date.now() - lastApi > 75000) { lastApi = Date.now(); jobs.push(get(API, {Accept:"application/vnd.github.raw+json"})); }
+    (await Promise.allSettled(jobs)).forEach(x => x.status === "fulfilled" && accept(x.value));
+    failed = Date.now() - sources.ok > 90000; tick();
     if (!plan) { $("sayMain").textContent = "読み込めませんでした"; $("saySub").textContent = "電波の良い場所で開き直してください"; }
   }
-  load(true);
-  setInterval(() => load(false), 30000);
+  setFund(fund); live(); spare(true);
+  setInterval(live, 5000); setInterval(() => spare(false), 60000);
+  const back = () => { if (document.hidden) return; live(); if (Date.now() - lastApi > 20000) spare(false); };
   setInterval(tick, 1000);
-  const back = () => { if (!document.hidden && Date.now() - lastApi > 8000) load(true); };
   document.addEventListener("visibilitychange", back); window.addEventListener("pageshow", back); window.addEventListener("focus", back);
 })();
 </script>
