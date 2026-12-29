@@ -87,7 +87,8 @@ p{margin:0}
 .go-sites a{display:grid; place-items:center; min-height:48px; border-radius:999px; background:#111; color:#fff; font-weight:700; font-size:14px; text-decoration:none; letter-spacing:.02em}
 .why p{margin-top:var(--s2); font-size:14px}
 .gaps{list-style:none; margin:var(--s2) 0 0; padding:0}
-.gaps li{display:flex; align-items:center; gap:6px; min-height:36px; font-size:14px}
+.gaps li{display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; padding:5px 0; font-size:14px}
+.gaps small{flex-basis:100%; font-size:12px; line-height:1.4; color:var(--mid)}
 .gaps b{margin-left:auto; font-size:18px}
 .gaps .tile{width:26px; height:28px; font-size:16px; border-radius:4px}
 .chart{width:100%; margin-top:var(--s3); border-collapse:collapse; font-size:13px; line-height:1.3; letter-spacing:.02em}
@@ -156,6 +157,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
       </tbody>
     </table>
     <p id="limit"></p>
+    <h3>なぜ枠連だけか</h3>
+    <p>5つの券種に同じ選び方を当てて、今日と似たレース（1番人気が1.5〜2.4倍、186回）で比べました。戻りが一番多かったのが枠連です。</p>
+    <table class="chart">
+      <caption>割安に見えた組だけ買った時の戻り（小さい数字は95%の範囲）</caption>
+      <thead><tr><th scope="col">券種</th><th scope="col" class="plot"><span>100%で元どおり</span></th><th scope="col" class="val">戻り</th></tr></thead>
+      <tbody>
+        <tr class="now"><th scope="row">枠連</th><td class="plot"><i style="--v:124"></i></td><td class="val num">124%<small>94〜156</small></td></tr>
+        <tr><th scope="row">馬連</th><td class="plot"><i style="--v:100"></i></td><td class="val num">100%<small>66〜137</small></td></tr>
+        <tr><th scope="row">複勝</th><td class="plot"><i style="--v:88"></i></td><td class="val num">88%<small>77〜98</small></td></tr>
+        <tr><th scope="row">単勝</th><td class="plot"><i style="--v:83"></i></td><td class="val num">83%<small>47〜124</small></td></tr>
+        <tr><th scope="row">馬単</th><td class="plot"><i style="--v:81"></i></td><td class="val num">81%<small>45〜123</small></td></tr>
+      </tbody>
+    </table>
+    <p class="hint">範囲は重なっていて、確実な差ではありません。3連複と3連単は、過去の全部の組の倍率が手元になく、同じ比べ方ができていません。</p>
   </section>
 </main>
 
@@ -230,7 +245,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
     $("expect").textContent = bought ? "どれか当たる見込みは約" + hit + "%。平均の戻りは約" + range + "円" + (ev < 100 ? "で、買う額を増やすほど平均の損も増えます。" : "です（約束ではありません）。") : "";
     $("gaps").replaceChildren(...plan.bets.map(b => {
       const li = el("li"); b.combo.forEach((n, i) => { if (i) li.append(el("span", "sep", "－")); li.append(tile(n, true)); });
-      li.append(el("span", "", "妥当な倍率より"), el("b", "num", Math.abs(b.gap) + (b.gap < 0 ? "%低い" : "%高い"))); return li;
+      li.append(el("span", "", "妥当な倍率より"), el("b", "num", Math.abs(b.gap) + (b.gap < 0 ? "%低い" : "%高い")));
+      if (b.same && b.odds) li.append(el("small", "num", "同じ馬の馬連" + b.same.pair.join("-") + "は" + b.same.odds.toFixed(1) + "倍、枠連は" + b.odds.toFixed(1) + "倍")); return li;
     }));
     document.querySelectorAll("#chart tbody tr").forEach(tr => {
       const here = plan.bets.filter(b => b.gap >= +tr.dataset.lo && b.gap < +tr.dataset.hi).map(b => b.combo.join("-")), th = tr.querySelector("th");
