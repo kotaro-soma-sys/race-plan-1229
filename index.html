@@ -264,7 +264,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
     const t = left >= 3600 ? Math.floor(left / 3600) + "時間" + Math.floor(left % 3600 / 60) + "分" : Math.floor(left / 60) + "分" + String(left % 60).padStart(2, "0") + "秒";
     const last = new Date(plan.final_at), put = (cls, main, sub) => { say.className = "say" + cls; if ($("sayMain").textContent !== main) { $("sayMain").textContent = main; $("saySub").textContent = sub; } };
     if (left <= 0) put(" end", "締め切りました", "最後に出した配分です。");
-    else if (plan.final || now > +last + 90000) put(" go", "これが最終。いま買う", "倍率が下限を下回っていたら、その組は買いません。");
+    else if (plan.final || now > +last + 90000) put(" go", "これが最終。いま買う", "倍率が下限を割った組は買わず、その分のお金は残します。");
     else if (now >= buy) put("", "入力だけして、" + hm(last) + "まで待つ", "最後の更新が出たら、金額と倍率を見比べて買います。");
     else put("", "まだ買わない。ギリギリまで粘る", "倍率は1分ごと、配分は5分ごとに変わります。締切に近いほど正確です。最後の更新は" + hm(last) + "。待てないときは、いまの内容で買えます。");
     const seen = new Date(plan.odds_at || plan.updated); $("sayTime").textContent = hm(seen) + "の倍率" + (left <= 0 ? "" : "・締切" + hm(close) + "まで あと" + t);
