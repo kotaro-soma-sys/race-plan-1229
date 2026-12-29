@@ -224,9 +224,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #0b5cad; outline-offset:2
     if (!plan) { $("sayMain").textContent = "読み込めませんでした"; $("saySub").textContent = "電波の良い場所で開き直してください"; }
   }
   load(true);
-  setInterval(() => { if (!document.hidden) load(false); }, 30000);
+  setInterval(() => load(false), 30000);
   setInterval(tick, 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(true); });
+  const back = () => { if (!document.hidden && Date.now() - lastApi > 8000) load(true); };
+  document.addEventListener("visibilitychange", back); window.addEventListener("pageshow", back); window.addEventListener("focus", back);
 })();
 </script>
 </body>
