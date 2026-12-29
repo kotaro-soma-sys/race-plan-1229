@@ -158,7 +158,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
     </table>
     <p id="limit"></p>
     <h3>なぜ枠連だけか</h3>
-    <p>5つの券種に同じ選び方を当てて、今日と似たレース（1番人気が1.5〜2.4倍、186回）で比べました。戻りが一番多かったのが枠連です。</p>
+    <p>5つの券種に同じ選び方を当てて、今日と似たレース（1番人気が1.5〜2.4倍、186回。うち枠連を買えたのは159回）で比べました。戻りが一番多かったのが枠連です。</p>
     <table class="chart">
       <caption>割安に見えた組だけ買った時の戻り（小さい数字は95%の範囲）</caption>
       <thead><tr><th scope="col">券種</th><th scope="col" class="plot"><span>100%で元どおり</span></th><th scope="col" class="val">戻り</th></tr></thead>
@@ -170,7 +170,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
         <tr><th scope="row">馬単</th><td class="plot"><i style="--v:81"></i></td><td class="val num">81%<small>45〜123</small></td></tr>
       </tbody>
     </table>
-    <p class="hint">範囲は重なっていて、確実な差ではありません。3連複と3連単は、過去の全部の組の倍率が手元になく、同じ比べ方ができていません。</p>
+    <p>124%は、計算より多く当たった分も入った過去の成績で、今日の見込みではありません。今日のように割安な枠連が3点以上あった60回だけを見ると、戻りは91%でした。</p>
+    <p class="hint">券種どうしの範囲は重なっていて、確実な差ではありません。3連複と3連単は、過去の全部の組の倍率が手元になく、同じ比べ方ができていません。</p>
   </section>
 </main>
 
@@ -266,7 +267,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
     if (left <= 0) put(" end", "締め切りました", "最後に出した配分です。");
     else if (plan.final || now > +last + 90000) put(" go", "これが最終。いま買う", "倍率が下限を割った組は買わず、その分のお金は残します。");
     else if (now >= buy) put("", "入力だけして、" + hm(last) + "まで待つ", "最後の更新が出たら、金額と倍率を見比べて買います。");
-    else put("", "まだ買わない。ギリギリまで粘る", "倍率は1分ごと、配分は5分ごとに変わります。締切に近いほど正確です。最後の更新は" + hm(last) + "。待てないときは、いまの内容で買えます。");
+    else put("", "まだ買わない。ギリギリまで粘る", "倍率は1分ごと、配分は5分ごとに変わり、締切に近いほど正確です。下限を割った組が出たら、すぐ別の組に組み直します。最後の更新は" + hm(last) + "。待てないときは、いまの内容で買えます。");
     const seen = new Date(plan.odds_at || plan.updated); $("sayTime").textContent = hm(seen) + "の倍率" + (left <= 0 ? "" : "・締切" + hm(close) + "まで あと" + t);
     const a = $("alert"); let msg = "";
     if (left > 0 && age > STALE_MIN) msg = "倍率の更新が" + Math.floor(age) + "分止まっています。投票画面の倍率が下限以上か、自分の目で見てから買ってください。";
