@@ -45,6 +45,7 @@ p{margin:0}
 .say strong{display:block; font-size:19px; line-height:1.35; letter-spacing:.02em; font-feature-settings:"palt" 1}
 .say small{display:block; margin-top:var(--s1); font-size:13px; line-height:1.5; color:var(--mid)} .say small.num{font-weight:700; letter-spacing:.02em}
 .say.go{background:var(--go); color:#fff} .say.go small{color:rgba(255,255,255,.88)}
+.say.stop{background:var(--stop); color:#fff} .say.stop small{color:rgba(255,255,255,.92)}
 .say.end{background:#222; color:#fff} .say.end small{color:rgba(255,255,255,.82)}
 .alert{margin-top:var(--s2); padding:var(--s2) var(--s4); border-radius:8px; background:var(--warn-face); color:var(--warn-ink); font-size:13px; font-weight:700}
 [hidden]{display:none!important}
@@ -66,7 +67,7 @@ p{margin:0}
 .now-odds b{display:block; font-size:21px; letter-spacing:0} .now-odds small{font-size:11px; letter-spacing:0; color:var(--go); font-weight:700}
 .yen{text-align:right; white-space:nowrap; font-weight:700; font-size:26px; line-height:1.15}
 .yen i{font-style:normal; font-size:14px; margin-left:1px}
-.foot{grid-column:1/-1; display:flex; justify-content:space-between; gap:var(--s2); font-size:12px; line-height:1.4; color:var(--mid); letter-spacing:0} .foot span{white-space:nowrap}
+.foot{grid-column:1/-1; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 var(--s2); font-size:12px; line-height:1.4; color:var(--mid); letter-spacing:0} .foot span{white-space:nowrap} .foot span:last-child{margin-left:auto} .foot .act{color:var(--stop)!important; font-weight:700}
 .bet.ng .now-odds b,.bet.ng .now-odds small{color:var(--stop)} .bet.ng .yen{color:var(--mid); text-decoration:line-through}
 .bet.zero .yen{color:var(--mid)}
 .bet.done{background:#f0f7f2} .bet.done .yen,.bet.done .foot span:last-child{color:var(--go)} .bet.done .foot span:last-child{font-weight:700}
@@ -77,6 +78,7 @@ p{margin:0}
 .fund .field span{position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:14px; pointer-events:none}
 .fund button{min-width:48px; height:44px; padding:0 6px; border:1px solid rgba(0,0,0,.35); border-radius:999px; background:#fff; color:var(--ink); font:inherit; font-size:13px; font-weight:700; letter-spacing:0; cursor:pointer}
 .fund button[aria-pressed=true]{background:#111; border-color:#111; color:#fff}
+.gone button{display:block; width:100%; min-height:48px; margin-top:var(--s2); padding:var(--s2) var(--s3); border:1.5px solid var(--stop); border-radius:8px; background:#fff; color:var(--stop); font:inherit; font-size:13px; line-height:1.5; font-weight:700; letter-spacing:0; text-align:left; cursor:pointer}
 .none{padding:var(--s4) 0; border-bottom:1px solid var(--line); font-weight:700}
 .sum{display:flex; justify-content:space-between; align-items:baseline; padding:var(--s3) 0; font-weight:700}
 .sum .num{font-size:22px}
@@ -127,9 +129,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
     </div>
     <p class="hint" id="fundNote" role="status" hidden></p>
     <ol class="bets" id="bets"></ol>
+    <div class="gone" id="gone" role="status"></div>
     <div class="sum"><span id="sumLabel">合計</span><span class="num" id="sum">－</span></div>
     <p class="expect" id="expect"></p>
-    <p class="hint">数字は枠番です（馬番ではありません）。行を押すと「入力した」の印が付きます。</p>
+    <p class="hint">数字は枠番です（馬番ではありません）。投票画面に入力した行を押すと印が付き、後で変わった時に知らせます。</p>
     <h3>投票サイト（入金とログインは先に）</h3>
     <div class="go-sites">
       <a href="https://www.spat4.jp/keiba/pc" target="_blank" rel="noopener noreferrer">SPAT4</a>
@@ -187,8 +190,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   const hm = d => new Intl.DateTimeFormat("ja-JP", {hour:"2-digit", minute:"2-digit", hour12:false, timeZone:"Asia/Tokyo"}).format(d);
-  const readDone = () => { try { return new Set(JSON.parse(localStorage.getItem("done") || "[]")); } catch { return new Set(); } };
-  const saveDone = s => { try { localStorage.setItem("done", JSON.stringify([...s])); } catch { /* 保存できない端末では印だけ残らない */ } };
+  // 組ごとの金額の控え。"marks" は行を押した時の金額、"seen" は入力の時間帯（15:30〜最終）に最初に見せた金額
+  const mem = {}, keyOf = b => b.type + b.combo.join("-");
+  const recall = k => { try { return new Map(JSON.parse(localStorage.getItem(k) || "[]")); } catch { return new Map(mem[k]); } };
+  const keep = (k, m) => { mem[k] = [...m]; try { localStorage.setItem(k, JSON.stringify(mem[k])); } catch { /* 保存できない端末では開いている間だけ残る */ } };
 
   function tile(n, isFrame) { return el("span", "tile num f" + (isFrame ? n : FRAME[n]), String(n)); }
 
@@ -208,15 +213,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
   const isNg = b => Boolean(b.min && b.odds && b.odds < b.min);  // いまの倍率が下限より低い組
 
   function row(b, yen) {
-    const key = b.type + b.combo.join("-") + "@" + yen, done = readDone().has(key), ng = isNg(b), li = el("li", "bet"), btn = el("button");
+    const key = keyOf(b), mark = recall("marks").get(key), first = recall("seen").get(key), ng = isNg(b), skip = ng || !yen, done = yen > 0 && mark === yen, act = Boolean((mark && (skip || !done)) || (first && first !== yen && !done && !skip)), li = el("li", "bet"), btn = el("button");
     btn.type = "button"; btn.setAttribute("aria-pressed", String(done)); if (done) li.classList.add("done"); if (ng) li.classList.add("ng"); if (!yen) li.classList.add("zero");
     if (b.was !== undefined && b.was !== b.yen) li.classList.add("changed");
     const pick = el("span", "pick"); pick.append(el("span", "kind", b.type)); b.combo.forEach((n, i) => { if (i) pick.append(el("span", "sep", "－")); pick.append(tile(n, true)); });
     const odds = el("span", "now-odds num"); odds.append(el("b", "", b.odds ? b.odds.toFixed(1) + "倍" : "－倍"), el("small", "", b.min === null ? "割安ではない" : ng ? b.min.toFixed(1) + "未満 買わない" : b.min.toFixed(1) + "以上で買う"));
     const money = el("span", "yen num", yen.toLocaleString()); money.append(el("i", "", "円"));
-    const foot = el("span", "foot"); foot.append(el("span", "", (b.names || []).join(" － ")), el("span", "num", done ? "入力した" : ng ? "いまは見送り" : !yen ? "この資金では買わない" : b.odds ? "当たると約" + Math.round(yen * b.odds).toLocaleString() + "円" : ""));
+    const foot = el("span", "foot"); foot.append(el("span", "", (b.names || []).join(" － ")), el("span", "num" + (act ? " act" : ""), done ? (ng ? "入力ずみ。投票画面で消す" : "入力した") : mark ? "入力は" + mark.toLocaleString() + "円。" + (skip ? "投票画面で消す" : "直したら押す") : ng ? "いまは見送り" : !yen ? "この資金では買わない" : act ? first.toLocaleString() + "円から変更" : b.odds ? "当たると約" + Math.round(yen * b.odds).toLocaleString() + "円" : ""));
     btn.append(pick, odds, money, foot); li.append(btn);
-    btn.addEventListener("click", () => { const s = readDone(); s.has(key) ? s.delete(key) : s.add(key); saveDone(s); draw(); });
+    btn.addEventListener("click", () => { const m = recall("marks"); if (done || (mark && skip)) m.delete(key); else if (skip) return; else m.set(key, yen); keep("marks", m); draw(); });
     return li;
   }
 
@@ -224,19 +229,33 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
     const note = $("fundNote"), money = Math.floor(v / 100) * 100; let msg = "";
     if (money < 100) msg = "100円以上で入れてください。"; else if (money !== v) msg = "馬券は100円単位なので、" + money.toLocaleString() + "円で計算しています。";
     if (money > 100000) msg = "10万円を超えると、自分の買いで倍率が下がります。";
-    note.textContent = msg; note.hidden = !msg; if (money >= 100) { fund = money; saveFund(money); }
+    note.textContent = msg; note.hidden = !msg; if (money >= 100) { if (money !== fund) keep("seen", new Map()); fund = money; saveFund(money); }
     if (from !== "typing") $("fund").value = fund.toLocaleString();
     $("fundTitle").textContent = fund.toLocaleString(); document.querySelectorAll(".fund button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === fund))); draw();
   }
   $("fund").addEventListener("input", e => { const d = digits(e.target.value); setFund(Math.min(Number(d || 0), 9999900), "typing"); });
   $("fund").addEventListener("focus", e => e.target.select());
-  ["blur", "change"].forEach(t => $("fund").addEventListener(t, () => { $("fund").value = fund.toLocaleString(); }));
+  ["blur", "change"].forEach(t => $("fund").addEventListener(t, () => setFund(fund)));
   $("fund").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
   document.querySelectorAll(".fund button").forEach(b => b.addEventListener("click", () => setFund(Number(b.dataset.v))));
+
+  // 15:30から最終までに見せた組を覚え、その後の配分から外れた組を知らせる（入力したまま買ってしまうのを防ぐ）
+  function remember(yens) {
+    if (plan.final || Date.now() < +new Date(plan.buy_from) || Date.now() > +new Date(plan.deadline)) return;
+    const m = recall("seen"); plan.bets.forEach((b, i) => { if (yens[i] && !m.has(keyOf(b))) m.set(keyOf(b), yens[i]); }); keep("seen", m);
+  }
+  function gone() {
+    const now = new Set(plan.bets.map(keyOf)), out = [...new Map([...recall("seen"), ...recall("marks")])].filter(([k]) => !now.has(k));
+    $("gone").replaceChildren(...out.map(([k, y]) => {
+      const b = el("button", "", k + "（" + y.toLocaleString() + "円）は配分から外れました。入力していたら、投票画面で消してください。押すとこの知らせを消します。"); b.type = "button";
+      b.addEventListener("click", () => { for (const s of ["seen", "marks"]) { const m = recall(s); m.delete(k); keep(s, m); } draw(); }); return b;
+    }));
+  }
 
   function draw() {
     if (!plan) return;
     const yens = plan.bets.length ? split(plan.bets, fund) : [], buyable = plan.bets.map(b => !isNg(b));
+    remember(yens); gone();
     $("bets").replaceChildren(...(plan.bets.length ? plan.bets.map((b, i) => row(b, yens[i])) : [el("li", "none", "いまは割安な組がありません。次の更新を待ってください。")]));
     $("sumLabel").textContent = buyable.every(Boolean) ? "合計" : "合計（見送りの組を除く）";
     const buys = plan.bets.map((b, i) => ({...b, yen: buyable[i] ? yens[i] : 0})).filter(b => b.yen), bought = buys.reduce((a, b) => a + b.yen, 0);
@@ -263,24 +282,30 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
     const age = (now - up) / 60000, say = $("say");
     const from = new Date(plan.track_from || plan.updated); $("runner").style.left = Math.min(100, Math.max(0, (now - from) / (close - from) * 100)) + "%";
     const t = left >= 3600 ? Math.floor(left / 3600) + "時間" + Math.floor(left % 3600 / 60) + "分" : Math.floor(left / 60) + "分" + String(left % 60).padStart(2, "0") + "秒";
-    const last = new Date(plan.final_at), put = (cls, main, sub) => { say.className = "say" + cls; if ($("sayMain").textContent !== main) { $("sayMain").textContent = main; $("saySub").textContent = sub; } };
+    const last = new Date(plan.final_at), put = (cls, main, sub) => { say.className = "say" + cls; if ($("sayMain").textContent !== main) $("sayMain").textContent = main; if ($("saySub").textContent !== sub) $("saySub").textContent = sub; };
     if (left <= 0) put(" end", "締め切りました", "最後に出した配分です。");
-    else if (plan.final || now > +last + 90000) put(" go", "これが最終。いま買う", "倍率が下限を割った組は買わず、その分のお金は残します。");
+    else if (plan.hold) put(" stop", "いったん買わないで待つ", "計算し直した配分が出たら、ここが変わります。");
+    else if (plan.final && (plan.notice || "").includes("割安な組がありません")) put(" go", "これが最終。割安な組はなし", "買わないのが一番得です。買うなら、下の配分です。");
+    else if (plan.final) put(" go", "これが最終。いま買う", "倍率が下限を割った組は買わず、その分のお金は残します。");
+    else if (now > +last + 90000) put(" go", "最後の更新が届きません。買うなら今", hm(new Date(plan.updated)) + "に決めた配分です。投票画面の倍率が下限以上の組だけ買います。");
+    else if (now >= +last) put("", "最後の更新を計算しています", "あと少しで届きます。まだ買わずに待ってください。");
     else if (now >= buy) put("", "入力だけして、" + hm(last) + "まで待つ", "最後の更新が出たら、金額と倍率を見比べて買います。");
     else put("", "まだ買わない。ギリギリまで粘る", "倍率は1分ごと、配分は5分ごとに変わり、締切に近いほど正確です。下限を割った組が出たら、すぐ別の組に組み直します。最後の更新は" + hm(last) + "。待てないときは、いまの内容で買えます。");
     const seen = new Date(plan.odds_at || plan.updated); $("sayTime").textContent = hm(seen) + "の倍率" + (left <= 0 ? "" : "・締切" + hm(close) + "まで あと" + t);
-    const a = $("alert"); let msg = "";
-    if (left > 0 && age > STALE_MIN) msg = "倍率の更新が" + Math.floor(age) + "分止まっています。投票画面の倍率が下限以上か、自分の目で見てから買ってください。";
-    else if (failed) msg = "通信できません。前に読み込んだ内容を表示しています。";
-    else if (plan.notice) msg = plan.notice;
-    a.textContent = msg; a.hidden = !msg;
+    const a = $("alert"), old = (now - new Date(plan.updated)) / 60000, msgs = [];
+    if (left > 0 && age > (now >= buy ? 2.5 : STALE_MIN)) msgs.push("倍率の更新が" + Math.floor(age) + "分止まっています。投票画面の倍率が下限以上か、自分の目で見てから買ってください。");
+    else if (failed) msgs.push("通信できません。前に読み込んだ内容を表示しています。");
+    if (plan.notice) msgs.push(plan.notice);
+    else if (left > 0 && !plan.final && !msgs.length && old > 11 && now < +last) msgs.push("配分の計算が" + Math.floor(old) + "分止まっています。倍率は新しくなっています。");
+    const msg = msgs.join(" "); if (a.textContent !== msg) a.textContent = msg; a.hidden = !msg;
   }
 
   async function get(url, headers) {
-    const r = await fetch(url, {cache:"no-store", headers}); if (!r.ok) throw new Error(url + " " + r.status); return r.json();
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);  // 電波が弱くて返事が来ない時は、8秒であきらめてやり直す
+    try { const r = await fetch(url, {cache:"no-store", headers, signal:c.signal}); if (!r.ok) throw new Error(url + " " + r.status); return await r.json(); } finally { clearTimeout(t); }
   }
   const stampOf = p => +new Date(p.odds_at || p.updated), sources = {ok: 0};
-  function accept(p) { if (!p || !Array.isArray(p.bets)) return; sources.ok = Date.now(); if (!plan || stampOf(p) > stampOf(plan)) { plan = p; draw(); } }
+  function accept(p) { if (!p || !Array.isArray(p.bets)) return; sources.ok = Date.now(); failed = false; if (!plan || stampOf(p) > stampOf(plan)) { plan = p; draw(); } }
 
   // 毎分ちがう名前で置かれる。まだ無い名前を先に見に行くと数分間見えなくなるので、少し待ってから1回だけ取りに行く
   const LIVE = "https://raw.githubusercontent.com/" + REPO + "/data/live/", tried = new Set(); let wait = 20;
@@ -288,7 +313,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b5c
   async function live() {
     for (let back = 0; back < 4; back++) {
       const n = slot(Date.now() - wait * 1000 - back * 60000); if (tried.has(n)) return; tried.add(n);
-      try { accept(await get(LIVE + n + ".json")); return; } catch { if (!back) wait = Math.min(75, wait + 10); }
+      try { accept(await get(LIVE + n + ".json")); wait = Math.max(20, wait - 1); return; }
+      catch (e) {
+        if (!/ 404$/.test(e.message)) { tried.delete(n); return; }  // 電波切れ。次の5秒でもう一度取りに行く
+        if (!back) { wait = Math.min(75, wait + 10); if (plan && !plan.final && Date.now() >= +new Date(plan.final_at)) setTimeout(() => spare(true), 8000); }  // 最終がまだ届かない時は控えを見る
+      }
     }
   }
   // 控え：毎分の分が届かないときのため、別の場所の配分も見る
